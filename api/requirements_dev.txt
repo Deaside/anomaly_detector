@@ -1,0 +1,6 @@
+-r requirements.txt
+
+pytest==9.2.0
+httpx2==2.18.1
+fastapi-cli==0.0.34
+ruff==0.17.6
