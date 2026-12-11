@@ -60,4 +60,23 @@ jobs:
         run: ruff format --check .
 
 
+  build-api:
+    runs-on: ubuntu-24.04
 
+    needs: [testing-api, testing-detector, lint]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: docker build
+        run: docker build -t anomaly-api:0.1.0 ./api
+
+
+  build-detector:
+    runs-on: ubuntu-24.04
+
+    needs: [testing-api, testing-detector, lint]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: docker build
+        run: docker build -t anomaly-detector:0.1.0 ./detector
