@@ -1,0 +1,27 @@
+name: CI
+
+on: push
+
+jobs:
+  testing-api:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: test-api
+        run: echo "Testing api"
+      - name: check python
+        run: python --version
+      - name: check docker
+        run: docker --version
+
+  testing-detector:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: test-detector
+        run: echo "Testing detector"
+      - name: check python
+        run: python --version
+      - name: check docker
+        run: docker --version
+
