@@ -59,24 +59,17 @@ jobs:
       - name: check format
         run: ruff format --check .
 
-
-  build-api:
+  build-and-integration:
     runs-on: ubuntu-24.04
 
     needs: [testing-api, testing-detector, lint]
+
     steps:
       - name: Checkout
         uses: actions/checkout@v6
-      - name: docker build
-        run: docker build -t anomaly-api:0.1.0 ./api
-
-
-  build-detector:
-    runs-on: ubuntu-24.04
-
-    needs: [testing-api, testing-detector, lint]
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-      - name: docker build
-        run: docker build -t anomaly-detector:0.1.0 ./detector
+      - name: docker build 
+        run: docker compose build
+      - name: docker start
+        run: docker compose up -d --no-build --wait
+      - name: Сheck containers
+        run: docker ps
