@@ -9,6 +9,10 @@ jobs:
     steps:
       - name: test-api
         run: echo "Testing api"
+      - name: setup python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13.5"
       - name: check python
         run: python --version
       - name: check docker
@@ -20,6 +24,10 @@ jobs:
     steps:
       - name: test-detector
         run: echo "Testing detector"
+      - name: setup python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13.5"
       - name: check python
         run: python --version
       - name: check docker
