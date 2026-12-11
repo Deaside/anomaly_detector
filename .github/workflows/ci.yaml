@@ -1,35 +1,75 @@
 name: CI
 
-on: push
+on: 
+  push:
+    branches: [main]
+  pull_request: 
+    branches: [main]
+
 
 jobs:
+
   testing-api:
     runs-on: ubuntu-24.04
 
     steps:
-      - name: test-api
-        run: echo "Testing api"
+      - name: Checkout repository
+        uses: actions/checkout@v6
       - name: setup python
         uses: actions/setup-python@v6
         with:
           python-version: "3.13.5"
-      - name: check python
-        run: python --version
-      - name: check docker
-        run: docker --version
+      - name: Install dependencies
+        working-directory: ./api
+        run: python -m pip install -r requirements_dev.txt
+      - name: Run test
+        working-directory: ./api
+        run: python -m pytest -v
 
   testing-detector:
     runs-on: ubuntu-24.04
 
     steps:
-      - name: test-detector
-        run: echo "Testing detector"
+      - name: Checkout repository
+        uses: actions/checkout@v6
       - name: setup python
         uses: actions/setup-python@v6
         with:
           python-version: "3.13.5"
-      - name: check python
-        run: python --version
-      - name: check docker
-        run: docker --version
+      - name: Install dependencies
+        working-directory: ./detector
+        run: python -m pip install -r requirements_dev.txt
+      - name: Run tests
+        working-directory: ./detector
+        run: python -m pytest -v
+  lint:
+    runs-on: ubuntu-24.04
 
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+      - name: setup python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13.5"
+      - name: install ruff
+        run: python -m pip install ruff==0.17.6
+      - name: check lint
+        run: ruff check .
+      - name: check format
+        run: ruff format --check .
+
+  build-and-integration:
+    runs-on: ubuntu-24.04
+
+    needs: [testing-api, testing-detector, lint]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: docker build 
+        run: docker compose build
+      - name: docker start
+        run: docker compose up -d --no-build --wait
+      - name: Сheck containers
+        run: docker ps
