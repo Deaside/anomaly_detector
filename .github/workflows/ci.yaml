@@ -62,6 +62,9 @@ jobs:
   build-and-integration:
     runs-on: ubuntu-24.04
 
+    permissions:
+      contents: read
+      packages: write
     needs: [testing-api, testing-detector, lint]
 
     steps:
@@ -92,6 +95,16 @@ jobs:
           docker tag anomaly-api:0.1.0 ghcr.io/deaside/anomaly-api:$GITHUB_SHA
           docker tag anomaly-detector:0.1.0 ghcr.io/deaside/anomaly-detector:$GITHUB_SHA
           docker images
+      - name: Login to GHCR
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: echo "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+      - name: Push Docker images
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          docker push ghcr.io/deaside/anomaly-api:$GITHUB_SHA
+          docker push ghcr.io/deaside/anomaly-detector:$GITHUB_SHA
       - name: Show container logs
         if: failure()
         run: docker compose logs
