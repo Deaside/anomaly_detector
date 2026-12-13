@@ -73,3 +73,17 @@ jobs:
         run: docker compose up -d --no-build --wait
       - name: Сheck containers
         run: docker ps
+      - name: check api health
+        run: curl --fail --silent --show-error --max-time 10 http://localhost:8000/health
+      - name: check anomaly detection
+        shell: bach 
+        run: |
+          curl --fail --silent --show-error --max-time 10 \
+            -X POST http://localhost:8000/detect \
+            -H 'Content-Type: application/json' \
+            -d '{
+              "metric_name": "cpu_usage",
+              "start_time": "2026-12-08T12:00:00Z",
+              "interval_seconds": 60,
+              "values": [10, 11, 12, 13, 100]
+            }' | jq -e '.anomaly_count == 1'
