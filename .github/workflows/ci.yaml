@@ -87,6 +87,11 @@ jobs:
               "interval_seconds": 60,
               "values": [10, 11, 12, 13, 100]
             }' | jq -e '.anomaly_count == 1'
+      - name: Tag Docker images
+        run: |
+          docker tag anomaly-api:0.1.0 ghcr.io/deaside/anomaly-api:$GITHUB_SHA
+          docker tag anomaly-detector:0.1.0 ghcr.io/deaside/anomaly-detector:$GITHUB_SHA
+          docker images
       - name: Show container logs
         if: failure()
         run: docker compose logs
