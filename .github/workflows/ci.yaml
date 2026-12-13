@@ -76,7 +76,7 @@ jobs:
       - name: check api health
         run: curl --fail --silent --show-error --max-time 10 http://localhost:8000/health
       - name: check anomaly detection
-        shell: bach 
+        shell: bash 
         run: |
           curl --fail --silent --show-error --max-time 10 \
             -X POST http://localhost:8000/detect \
