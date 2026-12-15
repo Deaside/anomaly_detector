@@ -1,8 +1,11 @@
 from fastapi import FastAPI
+from prometheus_fastapi_instrumentator import Instrumentator
 from schemas import DetectionRequest, DetectionResponse
 from service import detect_anomalies
 
 app = FastAPI()
+
+Instrumentator().instrument(app).expose(app)
 
 
 @app.get("/health")

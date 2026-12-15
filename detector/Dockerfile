@@ -6,5 +6,6 @@ COPY algorithms.py .
 COPY main.py .
 COPY schemas.py .
 COPY service.py .
+COPY metrics.py .
 EXPOSE 8001
 CMD ["python", "-m", "uvicorn", "main:app", "--port", "8001", "--host","0.0.0.0"]

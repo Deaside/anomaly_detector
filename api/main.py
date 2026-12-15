@@ -2,10 +2,12 @@ import os
 
 import httpx
 from fastapi import FastAPI, HTTPException
+from prometheus_fastapi_instrumentator import Instrumentator
 from schemas import DetectionRequest, DetectionResponse
 
 DETECTOR_URL = os.getenv("DETECTOR_URL", "http://127.0.0.1:8001")
 app = FastAPI()
+Instrumentator().instrument(app).expose(app)
 
 
 @app.get("/health")
