@@ -1,6 +1,7 @@
 from datetime import timedelta
 
 from algorithms import detect_iqr
+from metrics import anomalies_detected_total
 from schemas import Anomaly, DetectionRequest, DetectionResponse
 
 
@@ -22,4 +23,5 @@ def detect_anomalies(request: DetectionRequest) -> DetectionResponse:
         anomaly_count=len(detected_anomalies),
         anomalies=detected_anomalies,
     )
+    anomalies_detected_total.inc(answer.anomaly_count)
     return answer
