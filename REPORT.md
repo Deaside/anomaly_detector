@@ -175,7 +175,7 @@ Evidence:
 
 ### Grafana Dashboard
 
-![Grafana monitoring dashboard](load_testing/result/10_users/grafana.png)
+![Grafana monitoring dashboard](load_testing/results/10_users/grafana.png)
 
 ## 10. Load Testing
 
@@ -202,9 +202,9 @@ Evidence:
 - [Locust test scenario](load_testing/locustfile.py)
 - [Load testing dependencies](load_testing/requirements.txt)
 - [Detailed Load Testing Report](load_testing/REPORT.md)
-- [Results — 10 users](load_testing/result/10_users/)
-- [Results — 50 users](load_testing/result/50_users/)
-- [Results — 100 users](load_testing/result/100_users/)
+- [Results — 10 users](load_testing/results/10_users/)
+- [Results — 50 users](load_testing/results/50_users/)
+- [Results — 100 users](load_testing/results/100_users/)
 - [Load testing Pull Request](https://github.com/Deaside/anomaly_detector/pull/3)
 
 ## Additional Implemented Features
