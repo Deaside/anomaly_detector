@@ -94,7 +94,7 @@ ruff format --check .
 Detected linting and formatting issues were corrected.
 
 Evidence:
-
+- [Ruff configuration](ruff.toml)
 - [Ruff checks in the CI workflow](.github/workflows/ci.yaml)
 - [Successful static analysis job](https://github.com/Deaside/anomaly_detector/actions/runs/49588167915/job/152697785232)
 - [CI pipeline Pull Request](https://github.com/Deaside/anomaly_detector/pull/1)
